@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+
+<html>
+<!--head section of the HTML document which has title and css file link-->
+<head>
+    <title>Gene Explorer</title>
+    <!--css file is linked to the HTML file using url_for function which generates the URL for the static file-->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <!--container div is used to wrap the entire content of the page-->
+    <div class="container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2>Gene Explorer</h2>
+            <!-- buttons are used to navigate between different sections of the page.-->
+            <!--each button has an onclick event that calls the showSection function with the corresponding section ID as an argument.-->
+            <button onclick="showSection('genes')">Genes</button>
+            <button onclick="showSection('diseases')">Diseases</button>
+            <button onclick="showSection('mutations')">Mutations</button>
+        </aside>
+
+
+        <!-- Main content -->
+        <main class="content">
+
+            <!-- Genes section -->
+            <section id="genes">
+                <h1>Gene Explorer</h1>
+                <p>Search and explore genes.</p>
+
+                <!--input field for gene search-->
+                <input type="text" id="geneSearch" placeholder="Enter gene name">
+
+                <!--button to trigger the searchGenes function when clicked-->
+                <button onclick="searchGenes()">Search</button>
+
+                <!--div to display the search results-->
+                <div id="geneResults"></div>
+
+                
+            </section>
+
+
+            <!-- Diseases section -->
+            <section id="diseases" style="display:none;">
+                <h1>Diseases</h1>
+                <p>Explore diseases associated with genes.</p>
+                 <!--input field for disease search-->
+                <input type="text" id="diseaseSearch" placeholder="Enter disease name">
+
+                <!--button to trigger the searchDiseases function when clicked-->
+                <button onclick="searchDiseases()">Search</button>
+
+                <!--div to display the search results-->
+                <div id="diseaseResults"></div>
+            </section>
+
+
+            <!-- Mutations section -->
+            <section id="mutations" style="display:none;">
+                <h1>Mutations</h1>
+                <p>View and manage mutations.</p>
+                
+
+                <!-- Add Mutation Form (hidden initially) -->
+                <button type="button" class="add-button" onclick="showMutationForm()">+ Add Mutation</button>
+
+                <form id="mutationForm" style="display:none;">
+
+                    <label>Gene ID:</label>
+                    <input type="number" id="geneId" required>
+
+                    <label>Mutation Type:</label>
+                    <input type="text" id="mutationType" required>
+
+                    <label>Mutation Details:</label>
+                    <input type="text" id="mutationDetails" required>
+
+                    <button type="submit" class="save-button">Save Mutation</button>
+
+                </form>
+                
+                <!-- Edit Mutation Form (hidden initially) -->
+                <form id="editMutationForm" style="display:none;">
+
+                    <h3>Edit Mutation</h3>
+
+                    <!-- Store the ID of the mutation being edited -->
+                    <input type="hidden" id="editMutationId">
+
+                    <label>Gene ID:</label>
+                    <input type="number" id="editGeneId" required>
+
+                    <label>Mutation Type:</label>
+                    <input type="text" id="editMutationType" required>
+
+                    <label>Mutation Details:</label>
+                    <input type="text" id="editMutationDetails" required>
+
+                    <button type="submit" class="save-button">Update Mutation</button>
+
+                </form>
+                <!--input field for mutation search-->
+                <input type="text" id="mutationSearch" placeholder="Enter mutation name">
+
+                <!--button to trigger the searchMutations function when clicked-->
+                <button onclick="searchMutations()">Search</button>
+
+                <!--div to display the search results-->
+                <div id="mutationResults"></div>
+
+                
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- JavaScript file is linked to the HTML file using url_for function which generates the URL for the static file-->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
