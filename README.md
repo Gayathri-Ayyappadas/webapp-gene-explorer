@@ -1,5 +1,5 @@
 # Gene Explorer Web Application
-A learning project exploring full-stack web development through a biological dataset, using HTML, CSS, JavaScript, Flask and MySQL. Implements CRUD operations for mutation records and search functionality for genes, diseases and mutations.
+A learning project exploring full-stack web development through a biological dataset, using HTML, CSS, JavaScript, Flask and MySQL. Implements CRUD operations for mutation records and search functionality for genes, diseases and mutations. Code.docx has the code whose comments can be referred to learn about each line of the code.
 ## Biological Concepts Demonstrated
 
 This project uses a biological dataset to demonstrate how biological information can be organized, stored, retrieved, and managed using programming.
